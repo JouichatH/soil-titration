@@ -1,0 +1,3 @@
+-r requirements.txt
+pygam>=0.10,<1
+shap==0.48.0

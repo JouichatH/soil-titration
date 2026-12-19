@@ -4,7 +4,7 @@ Two soils can have the same starting pH and respond very differently to lime. I 
 
 [Reconstructing soil acidity neutralization curves using Machine learning and chemical or spectral soil signatures](https://doi.org/10.1016/j.geoderma.2025.117645) · Geoderma
 
-[Model](titration.py) · [Spectral processing](spectra.py) · [Animated preprocessing guide](https://github.com/JouichatH/soil-spectral-preprocessing) · [Example](demo.py)
+[Methods](METHODS.md) · [Compare six models](study.py) · [Curve diagnostics and SHAP](interpret.py) · [Hybrid example](titration.py) · [Spectral processing](spectra.py) · [Animated preprocessing guide](https://github.com/JouichatH/soil-spectral-preprocessing) · [Example](demo.py)
 
 ## How I trained the model
 
@@ -31,6 +31,10 @@ The starting pH and titration responses are simulated. The example uses the diff
 ![Two measured MIR spectra, their standardized derivatives and simulated titration curves](assets/simulation.png)
 
 *The two simulated curves start near pH 5.17. After 15 mL of titrant, the simulated pH values are 6.35 and 6.98. The dots show the simulated readings and the lines show the predictions.*
+
+## Compare models
+
+`python study.py` runs the four algorithms across six combinations of model and inputs, with one trial per combination on a small simulated example. For the full search interface and optional explanations, see [the study protocol](METHODS.md). The figures from the paper use the original experiments.
 
 ## How the split works
 
