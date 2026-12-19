@@ -1,8 +1,16 @@
 # Reconstructing soil titration curves
 
-Two soils can have the same starting pH and respond very differently to lime. I trained a Cubist regression model to estimate the pH change at each addition of calcium hydroxide from the soil’s mid-infrared spectrum, initial pH and cumulative dose.
+Two soils can have the same starting pH and respond very differently to lime. I used mid-infrared spectra to reconstruct how pH changes with each addition of calcium hydroxide.
 
-[Geoderma paper](https://doi.org/10.1016/j.geoderma.2025.117645) · [Model](titration.py) · [Spectral processing](spectra.py) · [Animated preprocessing guide](https://github.com/JouichatH/soil-spectral-preprocessing) · [Example](demo.py)
+[Reconstructing soil acidity neutralization curves using Machine learning and chemical or spectral soil signatures](https://doi.org/10.1016/j.geoderma.2025.117645) · Geoderma
+
+[Model](titration.py) · [Spectral processing](spectra.py) · [Animated preprocessing guide](https://github.com/JouichatH/soil-spectral-preprocessing) · [Example](demo.py)
+
+## How I trained the model
+
+For the hybrid model, I took the Savitzky–Golay first derivative of each spectrum and standardized it. Each training row paired that spectrum and the starting pH with a cumulative lime dose. Cubist learned to predict the change from the starting pH. I kept every reading from a soil in the same fold.
+
+**Data and models.** The original training data and trained models are confidential. The [example](demo.py) fits a new model using public soil spectra and simulated titration readings.
 
 ![Measured versus predicted changes in soil pH for two Cubist models](assets/cubist.png)
 
@@ -18,7 +26,7 @@ python -m unittest
 
 The demo uses [100 measured MIR spectra](assets/mir.csv) from World Agroforestry (ICRAF) and ISRIC – World Soil Information via the [Open Soil Spectral Library v1.3](https://docs.soilspectroscopy.org/datasets/ICRAF_ISRIC.html) ([CC BY](https://creativecommons.org/licenses/by/4.0/)). The [sample selection](https://github.com/JouichatH/soil-spectral-preprocessing/tree/main/samples) keeps 650–3,950 cm⁻¹ in 2 cm⁻¹ steps. The demo filters each spectrum at full resolution, then keeps every tenth channel for Cubist.
 
-The starting pH and titration responses are simulated. The example uses the difference in absorbance at 3,620 and 3,700 cm⁻¹ to vary the response across soils. It holds out 20 complete curves and writes `out/titration.png`. The paper uses a separate, confidential laboratory dataset.
+The starting pH and titration responses are simulated. The example uses the difference in absorbance at 3,620 and 3,700 cm⁻¹ to vary the response across soils. It holds out 20 complete curves and writes `out/titration.png`.
 
 ![Two measured MIR spectra, their standardized derivatives and simulated titration curves](assets/simulation.png)
 
@@ -33,7 +41,7 @@ Each soil has one spectrum and several titration readings. A random split by rea
 | `scans` | One mean spectrum per soil, indexed by soil ID. Columns are increasing, evenly spaced wavenumbers in cm⁻¹. |
 | `readings` | One row per dose with `soil_id`, `initial_ph`, `volume_ml` and `ph`. Volume is cumulative. |
 
-The code takes a Savitzky–Golay first derivative, standardizes each spectrum independently, then predicts pH gain. Adding the initial pH gives the reconstructed curve.
+Adding the initial pH to each predicted gain gives the reconstructed curve.
 
 <details>
 <summary>Individual curves from the paper</summary>
