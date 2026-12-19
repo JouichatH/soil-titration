@@ -15,7 +15,7 @@ def split_soils(readings, seed=42):
     return readings.iloc[train], readings.iloc[test]
 
 
-def evaluate(scans, readings):
+def evaluate(scans, readings, *, channel_step=1):
     """Return predictions for the held-out soils. Scan columns are wavenumbers."""
     if not scans.index.is_unique or scans.index.hasnans:
         raise ValueError("Expected one mean spectrum per soil ID.")
@@ -33,6 +33,8 @@ def evaluate(scans, readings):
     spectra = pd.DataFrame(sg1_snv(scans, grid), index=scans.index, columns=grid).add_prefix(
         "mir_"
     )
+    # Filter the full scan before thinning the predictors for the demo.
+    spectra = spectra.iloc[:, ::channel_step]
 
     def features(rows):
         inputs = rows[["soil_id", "initial_ph", "volume_ml"]]

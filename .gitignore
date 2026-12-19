@@ -10,4 +10,5 @@ data/
 *.joblib
 *.pkl
 *.csv
+!assets/mir.csv
 *.xlsx

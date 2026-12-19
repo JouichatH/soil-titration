@@ -2,13 +2,13 @@
 
 Two soils can have the same starting pH and respond very differently to lime. I trained a Cubist regression model to estimate the pH change at each addition of calcium hydroxide from the soil’s mid-infrared spectrum, initial pH and cumulative dose.
 
-[Geoderma paper](https://doi.org/10.1016/j.geoderma.2025.117645) · [Model](titration.py) · [Spectral processing](spectra.py) · [Example](demo.py)
+[Geoderma paper](https://doi.org/10.1016/j.geoderma.2025.117645) · [Model](titration.py) · [Spectral processing](spectra.py) · [Animated preprocessing guide](https://github.com/JouichatH/soil-spectral-preprocessing) · [Example](demo.py)
 
 ![Measured versus predicted changes in soil pH for two Cubist models](assets/cubist.png)
 
 *Figure 6. Ten-fold cross-validation across 418 soils. The left panel uses spectra and dose. The right panel adds initial pH. Both panels show an RMSE of 0.18 pH units. On the separate 20% test set, the hybrid model achieved 0.17 pH units (Table 3).*
 
-## Try it on simulated soils
+## Try it with measured soil spectra
 
 ```sh
 python -m pip install -r requirements.txt
@@ -16,11 +16,13 @@ python demo.py
 python -m unittest
 ```
 
-The script simulates 100 soils, reserves 20 whole curves for testing and writes `out/titration.png`. The laboratory records are confidential. The demo uses a coarser spectral grid and fixed settings, so its error describes only the simulation.
+The demo uses [100 measured MIR spectra](assets/mir.csv) from World Agroforestry (ICRAF) and ISRIC – World Soil Information via the [Open Soil Spectral Library v1.3](https://docs.soilspectroscopy.org/datasets/ICRAF_ISRIC.html) ([CC BY](https://creativecommons.org/licenses/by/4.0/)). The [sample selection](https://github.com/JouichatH/soil-spectral-preprocessing/tree/main/samples) keeps 650–3,950 cm⁻¹ in 2 cm⁻¹ steps. The demo filters each spectrum at full resolution, then keeps every tenth channel for Cubist.
 
-![Two simulated spectra, their derivatives and the resulting pH curves](assets/simulation.png)
+The starting pH and titration responses are simulated. The example uses the difference in absorbance at 3,620 and 3,700 cm⁻¹ to vary the response across soils. It holds out 20 complete curves and writes `out/titration.png`. The paper uses a separate, confidential laboratory dataset.
 
-*These two simulated soils start near pH 5.3. After 15 mL of titrant, their pH values are 6.38 and 7.09.*
+![Two measured MIR spectra, their standardized derivatives and simulated titration curves](assets/simulation.png)
+
+*The two simulated curves start near pH 5.17. After 15 mL of titrant, the simulated pH values are 6.35 and 6.98. The dots show the simulated readings and the lines show the predictions.*
 
 ## How the split works
 
